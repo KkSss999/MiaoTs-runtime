@@ -32,6 +32,7 @@ it('creates a source-only snapshot and refuses to overwrite or export inside the
     expect(entries.filter((entry) => entry.endsWith('.md'))).toEqual([
       'README.md',
       'THIRD_PARTY_NOTICES.md',
+      'examples/tui-agent/README.md',
     ]);
     const marker = path.join(output, 'marker');
     writeFileSync(marker, 'keep');

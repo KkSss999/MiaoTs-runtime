@@ -17,6 +17,10 @@ The workspace package is `@miao/agent`. Use its root, `/client` and `/service` e
 
 To run a live model smoke test, configure a supported provider key and explicitly invoke `bun run model:smoke --require-live`. The script reads environment variables and local environment files, sends a real request, and may incur charges. Without `--require-live`, `model:smoke` also sends a request when a key is configured; otherwise it skips. A host application must configure its own provider, credentials and authorization policy.
 
+## Example: terminal agent
+
+`bun run tui` starts a terminal coding agent built only on the public service boundary. `/connect` asks for a DeepSeek API key, then loads the models and the account balance. The agent uses the four native tools, project `AGENTS.md` files and local skills. See [examples/tui-agent](examples/tui-agent/README.md).
+
 ## Development
 
 Use Bun 1.4.4 and Node.js 24. From a source checkout:

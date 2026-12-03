@@ -22,7 +22,8 @@
     "context:smoke": "bun run --filter '@miao/agent' context:smoke",
     "artifact:prepare": "bun run --filter '@miao/agent' artifact:prepare",
     "public:prepare": "bun packages/agent/scripts/prepare-public-source.ts",
-    "model:smoke": "bun run --filter '@miao/agent' model:smoke"
+    "model:smoke": "bun run --filter '@miao/agent' model:smoke",
+    "tui": "test -d examples/tui-agent/node_modules || bun install --cwd examples/tui-agent; bun examples/tui-agent/src/main.ts"
   },
   "packageManager": "bun@1.4.4",
   "trustedDependencies": [

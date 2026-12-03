@@ -221,6 +221,9 @@ function pageNotice(
  * the receipt stays in `details`, where the Host and the UI can audit it without it becoming the
  * bulk of every read. A failed operation says what went wrong and under which code.
  */
+/** file_write and file_edit take this exact string as expectedVersion. */
+const versionLine = (version: string | undefined) => (version ? `\n[version: ${version}]` : '');
+
 function present(
   result: WorkspaceFileExecResult,
   requested: string,
@@ -251,14 +254,17 @@ function present(
     if (images) content.push({ type: 'image', data, mimeType: value.mimeType });
   } else if (value.kind === 'text') {
     const notice = pageNotice(value);
-    content.push({ type: 'text', text: notice ? `${value.text}\n\n${notice}` : value.text });
+    content.push({
+      type: 'text',
+      text: (notice ? `${value.text}\n\n${notice}` : value.text) + versionLine(value.version),
+    });
   } else if (value.kind !== 'exec' && value.changed) {
     content.push({
       type: 'text',
       text:
-        value.kind === 'edit'
+        (value.kind === 'edit'
           ? `Successfully replaced ${value.edits ?? 0} block(s) in ${requested}.`
-          : `Successfully wrote to ${requested}.`,
+          : `Successfully wrote to ${requested}.`) + versionLine(value.version),
     });
   } else if (value.kind !== 'exec') {
     content.push({ type: 'text', text: `${requested} already had exactly that content.` });

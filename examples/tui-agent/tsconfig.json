@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@miao/agent": ["../../packages/agent/src/index.ts"],
+      "@miao/agent/client": ["../../packages/agent/src/client/index.ts"],
+      "@miao/agent/skills": ["../../packages/agent/src/skills/index.ts"]
+    }
+  },
+  "include": ["src/**/*"]
+}

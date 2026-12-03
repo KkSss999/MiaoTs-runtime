@@ -199,7 +199,10 @@ it('answers a read with the text and one continuation line, receipt aside', asyn
   const read = createNativeTools(service, { lease: () => lease, operations: ['file_read'] })[0]!;
   const out = await read.execute('call', { path: 'notes.md' });
   const text = (out.content[0] as { text: string }).text;
-  expect(text).toBe('line one\nline two\n\n[Showing lines 1-2 of 174. Use offset=3 to continue.]');
+  // The version is model-facing: file_write/file_edit ask for it as expectedVersion.
+  expect(text).toBe(
+    'line one\nline two\n\n[Showing lines 1-2 of 174. Use offset=3 to continue.]\n[version: version]',
+  );
   expect(text).not.toContain('miao.file-exec.result/1');
   expect(out.details).toMatchObject({ status: 'returned' });
 });
@@ -240,7 +243,7 @@ it('says what it did to a file instead of printing the envelope', async () => {
   const edit = createNativeTools(service, { lease: () => lease, operations: ['file_edit'] })[0]!;
   const out = await edit.execute('call', { path: 'notes.md', edits: [] });
   expect((out.content[0] as { text: string }).text).toBe(
-    'Successfully replaced 2 block(s) in notes.md.',
+    'Successfully replaced 2 block(s) in notes.md.\n[version: version]',
   );
 });
 

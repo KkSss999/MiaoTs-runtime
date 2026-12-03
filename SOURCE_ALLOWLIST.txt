@@ -6,6 +6,16 @@ LICENSE
 README.md
 SOURCE_ALLOWLIST.txt
 THIRD_PARTY_NOTICES.md
+examples/tui-agent/README.md
+examples/tui-agent/bun.lock
+examples/tui-agent/package.json
+examples/tui-agent/src/host.ts
+examples/tui-agent/src/main.ts
+examples/tui-agent/src/providers/deepseek.ts
+examples/tui-agent/src/store.ts
+examples/tui-agent/src/ui/components.ts
+examples/tui-agent/src/ui/theme.ts
+examples/tui-agent/tsconfig.json
 bun.lock
 package.json
 packages/agent/fixtures/jev-study/manifest.json
