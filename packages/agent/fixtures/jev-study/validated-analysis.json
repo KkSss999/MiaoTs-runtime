@@ -1,0 +1,135 @@
+{
+  "attempts": [
+    {
+      "pair": 1,
+      "arm": "jev",
+      "success": true,
+      "elapsedMs": 110,
+      "actualCount": 8,
+      "platformDeclaredCount": 7,
+      "modelCalls": 4,
+      "knownFeeCalls": 2,
+      "unpricedCalls": 2,
+      "knownUsdSubtotal": "0.001000000"
+    },
+    {
+      "pair": 1,
+      "arm": "chat",
+      "success": true,
+      "elapsedMs": 160,
+      "actualCount": 8,
+      "platformDeclaredCount": 7,
+      "modelCalls": 3,
+      "knownFeeCalls": 0,
+      "unpricedCalls": 3,
+      "knownUsdSubtotal": null
+    },
+    {
+      "pair": 2,
+      "arm": "chat",
+      "success": true,
+      "elapsedMs": 170,
+      "actualCount": 8,
+      "platformDeclaredCount": 7,
+      "modelCalls": 3,
+      "knownFeeCalls": 0,
+      "unpricedCalls": 3,
+      "knownUsdSubtotal": null
+    },
+    {
+      "pair": 2,
+      "arm": "jev",
+      "success": true,
+      "elapsedMs": 120,
+      "actualCount": 8,
+      "platformDeclaredCount": 7,
+      "modelCalls": 4,
+      "knownFeeCalls": 2,
+      "unpricedCalls": 2,
+      "knownUsdSubtotal": "0.001000000"
+    },
+    {
+      "pair": 3,
+      "arm": "jev",
+      "success": true,
+      "elapsedMs": 130,
+      "actualCount": 8,
+      "platformDeclaredCount": 7,
+      "modelCalls": 4,
+      "knownFeeCalls": 2,
+      "unpricedCalls": 2,
+      "knownUsdSubtotal": "0.001000000"
+    },
+    {
+      "pair": 3,
+      "arm": "chat",
+      "success": true,
+      "elapsedMs": 180,
+      "actualCount": 8,
+      "platformDeclaredCount": 7,
+      "modelCalls": 3,
+      "knownFeeCalls": 0,
+      "unpricedCalls": 3,
+      "knownUsdSubtotal": null
+    },
+    {
+      "pair": 4,
+      "arm": "chat",
+      "success": true,
+      "elapsedMs": 190,
+      "actualCount": 8,
+      "platformDeclaredCount": 7,
+      "modelCalls": 3,
+      "knownFeeCalls": 0,
+      "unpricedCalls": 3,
+      "knownUsdSubtotal": null
+    },
+    {
+      "pair": 4,
+      "arm": "jev",
+      "success": true,
+      "elapsedMs": 140,
+      "actualCount": 8,
+      "platformDeclaredCount": 7,
+      "modelCalls": 4,
+      "knownFeeCalls": 2,
+      "unpricedCalls": 2,
+      "knownUsdSubtotal": "0.001000000"
+    },
+    {
+      "pair": 5,
+      "arm": "jev",
+      "success": true,
+      "elapsedMs": 150,
+      "actualCount": 8,
+      "platformDeclaredCount": 7,
+      "modelCalls": 4,
+      "knownFeeCalls": 2,
+      "unpricedCalls": 2,
+      "knownUsdSubtotal": "0.001000000"
+    },
+    {
+      "pair": 5,
+      "arm": "chat",
+      "success": true,
+      "elapsedMs": 200,
+      "actualCount": 8,
+      "platformDeclaredCount": 7,
+      "modelCalls": 3,
+      "knownFeeCalls": 0,
+      "unpricedCalls": 3,
+      "knownUsdSubtotal": null
+    }
+  ],
+  "artifactAudit": {
+    "finalDeliveries": 10,
+    "checks": {
+      "sameSessionRun": true,
+      "receiptHashMatches": true,
+      "copiedBytesMatch": true,
+      "artifactMatchesReceiptProducts": true,
+      "exactOraclePairsMatch": true,
+      "normalizedOraclePairsMatch": true
+    }
+  }
+}

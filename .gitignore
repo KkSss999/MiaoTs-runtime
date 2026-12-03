@@ -1,0 +1,20 @@
+node_modules
+dist
+out
+.env
+.env.local
+*.log
+artifacts/
+
+# Local environment, credentials, and databases
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite-*
+*.db
+.npmrc
+.DS_Store

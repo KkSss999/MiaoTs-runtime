@@ -1,0 +1,56 @@
+{
+  "name": "@miao/agent",
+  "version": "0.1.376",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core/index.ts",
+    "./model": "./src/model/native/index.ts",
+    "./contracts": "./src/contracts/index.ts",
+    "./context": "./src/context/index.ts",
+    "./harness": "./src/harness/index.ts",
+    "./native-tools": "./src/native-tools/index.ts",
+    "./plugins": "./src/plugins/index.ts",
+    "./plugins/node": "./src/plugins/node.ts",
+    "./client": "./src/client/index.ts",
+    "./service": "./src/server/index.ts",
+    "./file-exec": "./src/file-exec/index.ts",
+    "./skills": "./src/skills/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "tsup --config tsup.config.ts",
+    "test": "bun scripts/run-tests.ts",
+    "test:changed": "bun scripts/run-tests.ts --changed",
+    "test:watch": "bun scripts/run-tests.ts --watch",
+    "agent:chat": "tsx scripts/agent-chat.ts",
+    "test:agent:live": "tsx scripts/model-smoke.ts --require-live",
+    "smoke:deepseek": "tsx scripts/deepseek-smoke.ts",
+    "test:backend:live": "tsx scripts/deepseek-smoke.ts --require-live",
+    "usage:smoke": "tsx scripts/usage-smoke.ts",
+    "context:smoke": "tsx scripts/context-smoke.ts",
+    "artifact:prepare": "tsx scripts/prepare-artifact.ts",
+    "model:smoke": "tsx scripts/model-smoke.ts",
+    "acceptance:live": "tsx scripts/live-acceptance.ts",
+    "acceptance:platform": "tsx scripts/platform-acceptance.ts",
+    "acceptance:service-live": "tsx scripts/service-live-acceptance.ts"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "gpt-tokenizer": "4.1.0",
+    "jiti": "2.6.1",
+    "typebox": "1.3.7",
+    "yaml": "2.9.0",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.13",
+    "tsx": "^4.23.13",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  },
+  "license": "Apache-2.0"
+}

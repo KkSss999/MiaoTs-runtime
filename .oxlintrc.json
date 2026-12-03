@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "oxc"],
+  "ignorePatterns": [
+    ".cursor/**",
+    "reference/**",
+    "artifacts/**",
+    "**/*.generated.ts",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/dist-tsup/**"
+  ],
+  "rules": {
+    "eslint/no-debugger": "error",
+    "eslint/no-duplicate-imports": "warn",
+    "eslint/no-unused-vars": "warn"
+  }
+}

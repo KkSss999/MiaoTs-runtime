@@ -1,0 +1,26 @@
+{
+  "formal": {
+    "calls": 35,
+    "knownFeeCalls": 10,
+    "unpricedCalls": 25,
+    "knownUsdSubtotal": "0.005000000",
+    "costComplete": false
+  },
+  "pilots": {
+    "calls": 5,
+    "knownFeeCalls": 2,
+    "unpricedCalls": 3,
+    "knownUsdSubtotal": "0.001000000",
+    "costComplete": false
+  },
+  "combined": {
+    "calls": 40,
+    "knownFeeCalls": 12,
+    "unpricedCalls": 28,
+    "knownUsdSubtotal": "0.006000000",
+    "costComplete": false
+  },
+  "pilotAttempts": 2,
+  "pilotCancelledCalls": 1,
+  "costBoundary": "Synthetic known charges only. Unpriced requests remain unknown."
+}

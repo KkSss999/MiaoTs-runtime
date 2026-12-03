@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "studyId": "synthetic-study",
+  "buildHash": "28db50fbfe0098653403e7c18e2eb62a51ed8d577de116dd35111774595f6988",
+  "promptHash": "4ae8485cd4afe18f453ffcd725ff22e18384a5e7dbece3304f226ea5528db846",
+  "primaryModel": "fixture/chat",
+  "jevAlias": "fixture/comparison",
+  "resolvedJevModel": "fixture/comparison-v1",
+  "pairs": 5,
+  "originalInputs": [
+    {
+      "name": "analysis.json",
+      "sha256": "f038f8b50b6ee7baccb0bc2fa123e1068bfa5992fe6632f3dbfbe8a342bf44c0"
+    },
+    {
+      "name": "audit-summary.json",
+      "sha256": "5b64a93ece7230897febdca46f834b688509ed386e5c46c7e0204598e02cde6b"
+    }
+  ],
+  "projection": "Synthetic data for contract tests; not a production measurement."
+}

@@ -1,0 +1,39 @@
+{
+  "name": "miao-ts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Miao \u2014 native Agent services, context, File/Exec, MultiAgent and plugins",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "bun run --filter '@miao/agent' typecheck",
+    "lint": "oxlint packages/agent/src packages/agent/scripts packages/agent/test",
+    "format": "oxfmt packages/agent/src packages/agent/scripts packages/agent/test",
+    "build": "bun run --filter '@miao/agent' build",
+    "test": "bun run --filter '@miao/agent' test",
+    "test:changed": "bun run --filter '@miao/agent' test:changed",
+    "agent:chat": "bun run --filter '@miao/agent' agent:chat",
+    "test:agent:live": "bun run --filter '@miao/agent' test:agent:live",
+    "smoke:deepseek": "bun run --filter '@miao/agent' smoke:deepseek",
+    "test:backend:live": "bun run --filter '@miao/agent' test:backend:live",
+    "usage:smoke": "bun run --filter '@miao/agent' usage:smoke",
+    "context:smoke": "bun run --filter '@miao/agent' context:smoke",
+    "artifact:prepare": "bun run --filter '@miao/agent' artifact:prepare",
+    "public:prepare": "bun packages/agent/scripts/prepare-public-source.ts",
+    "model:smoke": "bun run --filter '@miao/agent' model:smoke"
+  },
+  "packageManager": "bun@1.4.4",
+  "trustedDependencies": [
+    "esbuild"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "oxfmt": "0.74.0",
+    "oxlint": "^1.90.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3"
+  },
+  "license": "Apache-2.0"
+}
