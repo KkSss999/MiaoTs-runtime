@@ -14,7 +14,7 @@
     },
     "packages/agent": {
       "name": "@miao/agent",
-      "version": "0.1.376",
+      "version": "0.1.377",
       "dependencies": {
         "@huggingface/tokenizers": "0.2.0",
         "gpt-tokenizer": "4.1.0",

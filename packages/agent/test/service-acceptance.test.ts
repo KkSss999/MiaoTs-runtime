@@ -1602,6 +1602,67 @@ it('keeps a manual checkpoint across a rejected first reply and a SQLite restart
   expect(requests.at(-1)).not.toContain('ARCHIVED-ONLY');
 });
 
+it('keeps the compacted checkpoint after two restarts with changed host context', async () => {
+  const requests: string[] = [];
+  let hostContext = 'First host instructions';
+  const summarize = vi.fn(async () => 'SAVED-CHECKPOINT');
+  const f = await fixture([], {
+    harnessAssembly: { limitations: () => [hostContext] },
+    context: {
+      compaction: { reserveTokens: 512, keepRecentTokens: 64 },
+      policy: { id: 'fixture.checkpoint', version: 1 },
+      summarize,
+    },
+    createAgent: (options) =>
+      createAgent({
+        ...options,
+        streamFn: (_model, context) => {
+          requests.push(JSON.stringify(context));
+          const message = fauxAssistantMessage('done');
+          const stream = createAssistantMessageEventStream();
+          stream.push({ type: 'done', reason: 'stop', message });
+          return stream;
+        },
+      }),
+  });
+  const initial = await parent(f.app);
+  const send = async (client: ReturnType<typeof wire>, text: string, id: string) => {
+    await client.call('input.send', { target: initial.target, text, mode: 'queue' }, id);
+    await vi.waitFor(async () =>
+      expect((await client.query('session.get', { target: initial.target })).running).toBe(false),
+    );
+  };
+  await send(initial, `ARCHIVED ${'facts '.repeat(300)}`, 'restart-first');
+  await send(initial, 'Recent details '.repeat(100), 'restart-second');
+  expect(
+    (await initial.call('context.compact', { target: initial.target }, 'restart-compact'))
+      .compaction.outcome,
+  ).toBe('compacted');
+  const transcript = (await initial.query('session.transcript', { target: initial.target }))
+    .messages;
+  await f.app.close();
+  f.database.close();
+
+  for (let restart = 1; restart <= 2; restart++) {
+    hostContext = `Updated host instructions ${restart}`;
+    const reopened = f.open(false);
+    const client = wire(reopened.app, (await reopened.app.start()).generation);
+    await send(client, `Continue ${restart}`, `restart-${restart}`);
+    expect(requests.at(-1)).toContain('SAVED-CHECKPOINT');
+    expect(requests.at(-1)).toContain(hostContext);
+    expect(requests.at(-1)).not.toContain('ARCHIVED');
+    expect(summarize).toHaveBeenCalledTimes(1);
+    expect(
+      (await client.query('session.transcript', { target: initial.target })).messages.slice(
+        0,
+        transcript.length,
+      ),
+    ).toEqual(transcript);
+    await reopened.app.close();
+    reopened.database.close();
+  }
+});
+
 it('manually compacts after a completed task with an automatically adopted skill', async () => {
   const skill = {
     id: 'method',

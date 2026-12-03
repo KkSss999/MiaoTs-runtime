@@ -958,12 +958,13 @@ export class ContextService {
     if (
       (projectionOnly ? snapshot.ownerHash !== ownerHash : snapshot.bindingHash !== boundHash) ||
       snapshot.modelHash !== selectedModelHash ||
-      snapshot.sourceHash !== assembly.sourceHash ||
-      snapshot.systemHash !== assembly.systemHash ||
-      snapshot.toolSchemaHash !== assembly.toolSchemaHash ||
       snapshot.settingsHash !== this.settingsHash(input) ||
-      contextHash(snapshot.manifest) !== contextHash(assembly.manifest) ||
-      contextHash(snapshot.sources) !== contextHash(assembly.sources)
+      (!projectionOnly &&
+        (snapshot.sourceHash !== assembly.sourceHash ||
+          snapshot.systemHash !== assembly.systemHash ||
+          snapshot.toolSchemaHash !== assembly.toolSchemaHash ||
+          contextHash(snapshot.manifest) !== contextHash(assembly.manifest) ||
+          contextHash(snapshot.sources) !== contextHash(assembly.sources)))
     )
       throw new ContextPreparationError(
         'CONTEXT_RESTORE_IDENTITY_MISMATCH',

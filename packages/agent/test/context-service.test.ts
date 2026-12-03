@@ -584,6 +584,41 @@ it('adopts only projection state across attempts owned by the same Session', asy
   ).rejects.toMatchObject({ code: 'CONTEXT_RESTORE_TRANSCRIPT_MISMATCH' });
 });
 
+it('restores a compacted session after restart when current instructions and tools change', async () => {
+  const summarize = vi.fn(async () => 'The prior work and its unresolved effects.');
+  const options = {
+    policy: { id: 'host.context', version: 1 },
+    managerOptions: { summarize, compaction: { keepRecentTokens: 256 } },
+  };
+  const raw = Array.from({ length: 15 }, (_, index) =>
+    user(`Turn ${index}: ${'history '.repeat(140)}`),
+  );
+  const initial = request({
+    transcript: raw,
+    systemPrompt: 'Old instructions',
+    forceCompact: true,
+  });
+  const original = await new ContextService(options).prepare(initial);
+  expect(original.snapshot.projection?.summary).toBeDefined();
+  expect(summarize).toHaveBeenCalledTimes(1);
+
+  const resumed = await new ContextService(options).adoptProjection(original.snapshot, {
+    ...request({
+      transcript: [...raw, user('Continue')],
+      systemPrompt: 'Updated instructions',
+      tools: [tool()],
+    }),
+    binding: { ...binding, taskId: 'next', executionId: 'next', generation: 2 },
+  });
+  expect(summarize).toHaveBeenCalledTimes(1);
+  expect(JSON.stringify(resumed.context.messages)).toContain(
+    'The prior work and its unresolved effects.',
+  );
+  expect(resumed.context.systemPrompt).toContain('Updated instructions');
+  expect(resumed.tools.map((entry) => entry.name)).toContain('read_note');
+  expect(resumed.snapshot.projection?.summary).toBeDefined();
+});
+
 it('invalidates a previous model projection while retaining the untouched transcript', async () => {
   const raw = Array.from({ length: 15 }, (_, index) =>
     user(`Turn ${index}: ${'history '.repeat(140)}`),

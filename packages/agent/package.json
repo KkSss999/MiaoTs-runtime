@@ -1,6 +1,6 @@
 {
   "name": "@miao/agent",
-  "version": "0.1.376",
+  "version": "0.1.377",
   "private": true,
   "type": "module",
   "main": "./src/index.ts",
